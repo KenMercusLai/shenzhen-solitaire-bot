@@ -65,18 +65,20 @@ class Executor:
             return float(self.s.felt_fast().mean()) > 20    # reject blank frames
         return False
 
-    def _settle_to_valid(self, max_rounds: int = 8):
+    def _settle_to_valid(self, max_rounds: int = 12):
         """Patiently re-read until the board parses to a valid (or already near-won)
-        state, so a transient endgame misread doesn't cost a winnable game.
+        state, so a transient misread doesn't cost a winnable game.
 
         A misread mid-execution is almost always temporary -- the game is still
-        animating an auto-collect cascade, or (near the end) a set of four dragons
-        is sitting ready to collect. Between rounds, once the board looks like an
-        endgame, press the three dragon-collect buttons: harmless when no set is
-        ready, and exactly the nudge a stalled "collect the dragons" finish needs
-        (the user's case where the button just has to be pressed). Returns
-        ``(state, ok)`` with ``ok`` == the board is deck-valid or near-cleared."""
-        obs = self.s.read_state_stable(min_wait_s=0.8, need_stable=4)
+        animating an auto-collect cascade or a multi-card move, and the settled
+        board reads clean a beat later (verified: dumps captured right after a
+        reroll re-read as VALID). So wait LONGER than a normal post-move read here
+        (a full settle per round, several rounds) before giving up. Near the end,
+        also press the three dragon-collect buttons each round: harmless when no
+        set is ready, and exactly the nudge a stalled "collect the dragons" finish
+        needs (the user's "just press the button" case). Returns ``(state, ok)``
+        with ``ok`` == the board is deck-valid or near-cleared."""
+        obs = self.s.read_state_stable(min_wait_s=1.2, need_stable=6)
         for _ in range(max_rounds):
             if _board_card_total(obs) < 6 or obs.validate_deck() == []:
                 return obs, True
@@ -84,7 +86,7 @@ class Executor:
                 for suit in range(3):
                     self.s.click_ratio(*self.s.layout.dragon_button(suit))
                     time.sleep(0.25)
-            obs = self.s.read_state_stable(min_wait_s=1.0, need_stable=5)
+            obs = self.s.read_state_stable(min_wait_s=1.5, need_stable=6)
         return obs, (_board_card_total(obs) < 6 or obs.validate_deck() == [])
 
     def _try_dragon_finish(self) -> bool:
