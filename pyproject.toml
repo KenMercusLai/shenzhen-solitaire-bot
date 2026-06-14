@@ -1,0 +1,15 @@
+[project]
+name = "shenzhen-solitaire-bot"
+version = "0.1.0"
+description = "Auto-win bot for the SHENZHEN I/O solitaire minigame (CV + mouse control)."
+requires-python = ">=3.10"
+
+[project.scripts]
+shenzhen-bot = "shenzhen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

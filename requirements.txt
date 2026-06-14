@@ -1,0 +1,8 @@
+mss>=10
+opencv-python-headless>=4.8
+numpy>=1.26
+pyautogui>=0.9.54
+PyYAML>=6
+pyobjc-framework-Quartz>=10
+pyobjc-framework-Cocoa>=10
+pytest>=8

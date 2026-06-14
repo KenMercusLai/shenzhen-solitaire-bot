@@ -1,0 +1,33 @@
+letterbox:
+- 0.1917
+- 0.1406
+- 0.6288
+- 0.7628
+layout:
+  card_w: 0.0989
+  card_h: 0.2528
+  col0_cx: 0.0784
+  col_dx: 0.1259
+  row0_top: 0.3059
+  card_dy: 0.0342
+  glyph_inset_x: 0.004
+  glyph_inset_y: 0.007
+  glyph_w: 0.028
+  glyph_h: 0.027
+  toprow_cy: 0.1446
+  free_cx:
+  - 0.0784
+  - 0.2043
+  - 0.3302
+  found_cx:
+  - 0.7079
+  - 0.8338
+  - 0.9597
+  flower_cx: 0.562
+  dragon_cx: 0.4307
+  dragon_cy:
+  - 0.0539
+  - 0.1442
+  - 0.2345
+  new_game_cx: 0.957
+  new_game_cy: 0.912

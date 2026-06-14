@@ -1,0 +1,14 @@
+owner_substr: SHENZHEN I/O
+target_wins: 100
+supermove: unlimited        # evidence: ~98% of deals solvable only under unlimited group moves
+solve_time_s: 11.0
+drag_segments: 9
+drag_down_ms: 24
+drag_seg_ms: 6
+drag_hold_ms: 38
+drag_up_ms: 26
+settle_ms: 350
+deal_settle_ms: 700
+verify_every: 1
+max_resolves: 8
+screenshot_on_failure: true
